@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Ubicaciones</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+       :root {
+      --primary-bg: #d8d8da;
+      --primary-dark: #000000;
+      --accent-light: #074189;
+      --btn-bg: #f4f76f;
+      --btn-hover-bg: #3b82f6;
+      --card-bg: #f7f4f4;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-dark: rgba(11, 11, 11, 0.2);
+    }
+     /* Navbar Estilo */
+    .navbar-custom {
+      background-color: var(--accent-light);
+      box-shadow: 0 2px 8px var(--shadow-light);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #fff;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-3px);
+    }
+
+    .nav-link {
+      color: #fff;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--primary-dark);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .page-header {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px var(--shadow-dark);
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 2rem;
+      }
+    /* Tamaño base un poco más pequeño */
+    body {
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Contenedor más ancho y centrado */
+    .page-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header local */
+    header.page-header {
+      margin-bottom: 1rem;
+    }
+
+    header.page-header h1 {
+      font-size: 1.15rem;
+    }
+
+    header.page-header p {
+      font-size: 0.82rem;
+    }
+
+    /* Botón compacto reutilizable */
+    .btn-compact {
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .table thead th {
+      white-space: nowrap;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      background-color: #d5e6f7;
+    }
+
+    .table {
+      --bs-table-cell-padding-y: 0.4rem;
+      --bs-table-cell-padding-x: 0.5rem;
+    }
+
+    .table td {
+      vertical-align: middle;
+      font-size: 0.85rem;
+    }
+
+    /* Card cuadrada y fina */
+    .table-card {
+      border-radius: 0.375rem;
+      box-shadow: 0 0.1rem 0.35rem rgba(15, 23, 42, 0.05);
+      border: 1px solid #dee2e6;
+      overflow: hidden;
+    }
+
+    /* Efecto sutil al pasar el mouse */
+    .table tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Acciones centradas y compactas */
+    .col-acciones {
+      text-align: center;
+      white-space: nowrap;
+      width: 160px;
+    }
+
+    .col-acciones .btn {
+      margin-bottom: 0.1rem;
+    }
+  </style>
+</head>
+
+<body class="bg-white d-flex flex-column min-vh-100">
+
+   <!-- NAVBAR SUPERIOR -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <!-- Logo + Nombre -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/img/logo.png" alt="USTA" style="height:36px; width:auto;">
+        <span class="fw-bold" style="font-size: 1.2rem;">PDS-001</span>
+      </a>
+
+      <!-- Botón colapsable móvil -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Contenido navbar -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/equipos">Equipos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ubicaciones">Ubicaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="/responsables-custodios">Responsables</a></li>
+          <li class="nav-item"><a class="nav-link" href="/personas-mantenimiento">Personas Mantenimiento</a></li>
+          <li class="nav-item"><a class="nav-link" href="/cargos">Cargos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mantenimientos">Mantenimientos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/usuarios">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mi-perfil">Mi perfil</a></li>
+        </ul>
+
+<!-- Usuario + Salir -->
+<% if (currentUser) { %>
+  <div class="d-flex align-items-center gap-3 ms-auto">
+    <span class="navbar-text text-white" style="font-size: 1rem;">
+      <strong><%= currentUser.username %></strong> | 
+      <strong><%= currentUser.role %></strong>
+    </span>
+    <form method="post" action="/logout" class="m-0">
+      <button class="btn btn-warning btn-sm ms-2">Salir</button>
+    </form>
+  </div>
+<% } %>
+
+
+
+
+      </div>
+    </div>
+  </nav>
+  
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow-1">
+    <div class="container-fluid py-3 px-4">
+      <div class="page-wrapper">
+
+        <!-- Header local (título + descripción + botón Nueva) -->
+        <header class="page-header d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="h4 m-0">Ubicaciones</h1>
+            <p class="text-muted mb-0">
+              Gestión de sedes, edificios, pisos y salas donde se encuentran los equipos.
+            </p>
+          </div>
+          <div>
+          <!-- Botón para exportar a Excel -->
+           
+            <button id="btnNueva" class="btn btn-primary btn-compact">➕ Nueva ubicación</button>
+          </div>
+        </header>
+
+        <div class="card mb-3">
+          <div class="card-body toolbar">
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-8 col-md-6 col-lg-4">
+                <label class="form-label">Buscar</label>
+                <input type="text" class="form-control" id="search"
+                  placeholder="Identificación, sede, edificio, piso o sala...">
+              </div>
+              <div class="col-sm-4 col-md-3 col-lg-2 d-flex gap-2">
+                <button id="btnLimpiarFiltro" class="btn btn-outline-secondary btn-compact w-100">
+                  Limpiar filtro
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla dentro de card sutil -->
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Identificación</th>
+                  <th>Sede</th>
+                  <th>Edificio</th>
+                  <th>Piso</th>
+                  <th>Sala</th>
+                  <th>Creado</th>
+                  <th>Actualizado</th>
+                  <th class="col-acciones">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody">
+                <% if (ubicaciones && ubicaciones.length) { %>
+                  <% ubicaciones.forEach(u=> { %>
+                    <tr>
+                      <td>
+                        <%= u.id %>
+                      </td>
+                      <td class="fw-semibold">
+                        <%= u.identificacion %>
+                      </td>
+                      <td>
+                        <%= u.sede %>
+                      </td>
+                      <td>
+                        <%= u.edificio %>
+                      </td>
+                      <td>
+                        <%= u.piso %>
+                      </td>
+                      <td>
+                        <%= u.sala %>
+                      </td>
+                      <td>
+                        <%= u.createdAt ? new Date(u.createdAt).toLocaleString('es-CO', { timeZone:'America/Bogota' })
+                          : '' %>
+                      </td>
+                      <td>
+                        <%= u.updatedAt ? new Date(u.updatedAt).toLocaleString('es-CO', { timeZone:'America/Bogota' })
+                          : '' %>
+                      </td>
+                      <td class="col-acciones">
+                        <button class="btn btn-warning btn-compact me-1" data-act="edit"
+                          data-id="<%= u.id %>">Editar</button>
+                        <button class="btn btn-danger btn-compact" data-act="del"
+                          data-id="<%= u.id %>">Eliminar</button>
+                      </td>
+                    </tr>
+                    <% }) %>
+                      <% } else { %>
+                        <tr>
+                          <td colspan="9" class="text-center text-muted py-4">Sin registros</td>
+                        </tr>
+                        <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog">
+            <form class="modal-content" id="form">
+              <div class="modal-header">
+                <h5 class="modal-title" id="title">Nueva ubicación</h5>
+                <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="id">
+                <div class="mb-3">
+                  <label class="form-label">Identificación</label>
+                  <input id="identificacion" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Sede</label>
+                  <input id="sede" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Edificio</label>
+                  <input id="edificio" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Piso</label>
+                  <input id="piso" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Sala</label>
+                  <input id="sala" class="form-control" required>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary btn-compact" data-bs-dismiss="modal" type="button">Cancelar</button>
+                <button class="btn btn-primary btn-compact" type="submit">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+      </div><!-- /.page-wrapper -->
+    </div><!-- /.container-fluid -->
+  </main>
+
+  <!-- FOOTER "FIJO" ABAJO -->
+  <footer class="mt-auto py-2 border-top bg-light text-center text-body-secondary small">
+    © <%= new Date().getFullYear() %> USTA – Módulo de gestión de inventario y registro de mantenimientos de equipos
+      informáticos HSRT
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const search = document.getElementById('search');
+      const btnLimpiar = document.getElementById('btnLimpiarFiltro');
+
+      if (btnLimpiar && search) {
+        btnLimpiar.addEventListener('click', () => {
+          search.value = '';
+          const ev = new Event('input', { bubbles: true });
+          search.dispatchEvent(ev);
+        });
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    window.CURRENT_USER_ROLE = "<%- currentUser ? currentUser.role : '' %>";
+  </script>
+  <script src="/ubicaciones.js"></script>
+</body>
+
+</html>

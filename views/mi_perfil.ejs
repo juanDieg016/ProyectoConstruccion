@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Mi perfil | Inventario & Mantenimientos HSRT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Variables de color personalizadas */
+    :root {
+      --primary-blue: #1e3a8a;
+      --secondary-blue: #e2e4e9;
+      --primary-dark: #000000;
+      --soft-gray: #f8fafc;
+      --border-light: #e2e8f0;
+      --text-dark: #7a91b6;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Navbar fondo azul y letras blancas */
+    .navbar {
+      background-color: var(--primary-blue) !important;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Todos los enlaces de la navbar en blanco */
+    .navbar .nav-link {
+      color: #fff !important;
+    }
+
+    .navbar .nav-link:hover {
+      color: var(--accent-teal) !important;
+      /* color de hover */
+    }
+
+    .navbar .nav-link.active {
+      color: #fff !important;
+      font-weight: 500;
+    }
+
+    /* Navbar text info (usuario) */
+    .navbar-text {
+      color: #fff !important;
+    }
+
+    /* Botón de salir */
+    .navbar .btn-outline-danger {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .navbar .btn-outline-danger:hover {
+      background-color: #fff;
+      color: var(--primary-blue);
+    }
+
+
+    /* Reset y base */
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background-color: var(--soft-gray);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Contenedor centrado */
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Card perfil */
+    .profile-card {
+      border-radius: 1rem;
+      background-color: #fff;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .profile-card .card-header {
+      background-color: var(--primary-blue);
+      color: #fff;
+      border-bottom: none;
+      padding: 1rem 1.5rem;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .profile-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--secondary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .profile-header h5 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .profile-header small {
+      font-size: 0.85rem;
+      color: #e0e7ff;
+    }
+
+    /* Formulario */
+    .profile-card .card-body {
+      padding: 1.5rem;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .form-control:focus {
+      border-color: var(--secondary-blue);
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+    }
+
+    .form-text {
+      color: #64748b;
+    }
+
+    .alert {
+      border-radius: 0.5rem;
+    }
+
+    /* Botones */
+    .btn-primary {
+      background-color: var(--primary-blue);
+      border-color: var(--primary-blue);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-blue);
+      border-color: var(--secondary-blue);
+    }
+
+    .btn-outline-secondary {
+      border-color: var(--border-light);
+      color: var(--text-dark);
+    }
+
+    .btn-outline-secondary:hover {
+      background-color: var(--soft-gray);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #fff;
+      border-top: 1px solid var(--border-light);
+      padding: 0.75rem 1rem;
+      color: #64748b;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .profile-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- NAVBAR REUTILIZADA -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container">
+
+      <!-- Logo + Nombre -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/img/logo.png" alt="USTA" style="height:32px; width:auto;" class="rounded">
+        <span>PDS-001</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/equipos">Equipos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ubicaciones">Ubicaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="/responsables-custodios">Responsables</a></li>
+          <li class="nav-item"><a class="nav-link" href="/personas-mantenimiento">Personas Mantenimiento</a></li>
+          <li class="nav-item"><a class="nav-link" href="/cargos">Cargos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mantenimientos">Mantenimientos</a></li>
+          <% if (currentUser && currentUser.role==='admin' ) { %>
+            <li class="nav-item"><a class="nav-link" href="/usuarios">Usuarios</a></li>
+            <% } %>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="/mi-perfil">Mi perfil</a></li>
+        </ul>
+
+           <!-- Usuario + Salir -->
+         <% if (currentUser) { %>
+   <div class="d-flex align-items-center gap-3 ms-auto">
+    <span class="navbar-text text-white" style="font-size: 1rem;">
+      <strong><%= currentUser.username %></strong> | 
+      <strong><%= currentUser.role %></strong>
+    </span>
+    <form method="post" action="/logout" class="m-0">
+      <button class="btn btn-warning btn-sm ms-2">Salir</button>
+    </form>
+  </div>
+         <% } %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    <div class="container py-4">
+      <div class="page-wrapper">
+        <div class="row justify-content-center">
+          <div class="col-md-7 col-lg-6">
+
+            <div class="card profile-card bg-white">
+              <div class="card-header bg-white border-0 border-bottom">
+                <div class="profile-header">
+                  <div class="profile-avatar">
+                    <span>👨‍💻</span>
+                  </div>
+                  <div>
+                    <h5 class="mb-1">Mi perfil</h5>
+                    <small class="text-muted">
+                      Actualiza tu usuario y, si lo deseas, cambia tu contraseña de acceso.
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <form id="formPerfil">
+                  <div class="mb-3">
+                    <label class="form-label">Usuario</label>
+                    <input type="text" class="form-control" id="username" value="<%= user.username %>" required>
+                    <div class="form-text">
+                      Este es tu nombre de usuario para ingresar al sistema.
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Nueva contraseña</label>
+                    <input type="password" class="form-control" id="password"
+                      placeholder="Deje en blanco para mantener la actual">
+                    <div class="form-text">
+                      Si decides cambiarla, debe tener al menos 6 caracteres.
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Rol asignado</label>
+                    <input type="text" class="form-control" value="<%= user.role %>" disabled>
+                    <div class="form-text">
+                      Este rol define los permisos que tienes dentro del módulo.
+                    </div>
+                  </div>
+
+                  <div class="alert alert-danger d-none" id="errorBox"></div>
+                  <div class="alert alert-success d-none" id="successBox"></div>
+
+                  <div class="d-flex justify-content-end gap-2">
+                    <a href="/" class="btn btn-outline-secondary btn-sm">Volver al inicio</a>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                      Guardar cambios
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto py-2 border-top bg-white text-center text-body-secondary small">
+    © <%= new Date().getFullYear() %> USTA – Módulo de gestión de inventario y registro de mantenimientos
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/mi_perfil.js"></script>
+</body>
+
+</html>

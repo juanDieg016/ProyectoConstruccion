@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Equipos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+       :root {
+      --primary-bg: #d8d8da;
+      --primary-dark: #000000;
+      --accent-light: #074189;
+      --btn-bg: #f4f76f;
+      --btn-hover-bg: #3b82f6;
+      --card-bg: #f7f4f4;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-dark: rgba(11, 11, 11, 0.2);
+    }
+     /* Navbar Estilo */
+    .navbar-custom {
+      background-color: var(--accent-light);
+      box-shadow: 0 2px 8px var(--shadow-light);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #fff;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-3px);
+    }
+
+    .nav-link {
+      color: #fff;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--primary-dark);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .page-header {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px var(--shadow-dark);
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 2rem;
+      }
+    /* Tamaño base un poco más pequeño */
+    body {
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Contenedor más ancho y centrado */
+    .page-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header local */
+    header.page-header {
+      margin-bottom: 1rem;
+    }
+
+    header.page-header h1 {
+      font-size: 1.15rem;
+    }
+
+    header.page-header p {
+      font-size: 0.82rem;
+    }
+
+    /* Filtros más bajitos y compactos */
+    .toolbar .form-label {
+      font-size: 0.8rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .toolbar .form-control,
+    .toolbar .form-select {
+      min-width: 160px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.85rem;
+      height: calc(1.5em + 0.5rem + 2px);
+    }
+
+    /* Botón compacto reutilizable (ej: Nuevo) */
+    .btn-compact {
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    /* Botones de filtro: un poco más grandes y proporcionales */
+    .btn-filter {
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .table thead th {
+      white-space: nowrap;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      background-color: #d5e6f7;
+    }
+
+    .table {
+      --bs-table-cell-padding-y: 0.4rem;
+      --bs-table-cell-padding-x: 0.5rem;
+    }
+
+    .table td {
+      vertical-align: middle;
+      font-size: 0.85rem;
+    }
+
+    .toolbar .form-select,
+    .toolbar .form-control {
+      min-width: 160px;
+    }
+
+    .badge-pill {
+      border-radius: 50rem;
+      font-size: 0.75rem;
+    }
+
+    /* Card cuadrada y fina */
+    .table-card {
+      border-radius: 0.375rem;
+      box-shadow: 0 0.1rem 0.35rem rgba(15, 23, 42, 0.05);
+      border: 1px solid #dee2e6;
+      overflow: hidden;
+    }
+
+    /* Efecto sutil al pasar el mouse */
+    .table tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Acciones centradas y compactas */
+    .col-acciones {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .col-acciones .btn {
+      margin-bottom: 0.1rem;
+    }
+  </style>
+</head>
+
+<body class="bg-white d-flex flex-column min-vh-100">
+
+   <!-- NAVBAR SUPERIOR -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <!-- Logo + Nombre -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/img/logo.png" alt="USTA" style="height:36px; width:auto;">
+        <span class="fw-bold" style="font-size: 1.2rem;">PDS-001</span>
+      </a>
+
+      <!-- Botón colapsable móvil -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Contenido navbar -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/equipos">Equipos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ubicaciones">Ubicaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="/responsables-custodios">Responsables</a></li>
+          <li class="nav-item"><a class="nav-link" href="/personas-mantenimiento">Personas Mantenimiento</a></li>
+          <li class="nav-item"><a class="nav-link" href="/cargos">Cargos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mantenimientos">Mantenimientos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/usuarios">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="/mi-perfil">Mi perfil</a></li>
+        </ul>
+
+        <!-- Usuario + Salir -->
+  <% if (currentUser) { %>
+      <div class="d-flex align-items-center gap-3 ms-auto">
+      <span class="navbar-text text-white" style="font-size: 1rem;">
+      <strong><%= currentUser.username %></strong> | 
+      <strong><%= currentUser.role %></strong>
+     </span>
+        <form method="post" action="/logout" class="m-0">
+        <button class="btn btn-warning btn-sm ms-2">Salir</button>
+      </form>
+    </div>
+      <% } %>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow-1">
+    <div class="container-fluid py-3 px-4">
+      <div class="page-wrapper">
+
+        <!-- Header local (título + texto funcionalidad + botón Nuevo) -->
+        <header class="page-header d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="h4 m-0">Equipos</h1>
+            <p class="text-muted mb-0">
+              Gestión del inventario de equipos informáticos: registro,
+              actualización y seguimiento de estado.
+            </p>
+          </div>
+          <div>
+            <button id="btnNuevo" class="btn btn-primary btn-compact">
+              ➕ Nuevo equipo
+            </button>
+          </div>
+        </header>
+
+        <!-- Filtros -->
+        <div class="card mb-3">
+          <div class="card-body toolbar row g-2 align-items-end">
+            <div class="col-sm-6 col-lg-3">
+              <label class="form-label">Búsqueda</label>
+              <input id="q" class="form-control" placeholder="Código, serial, marca, modelo">
+            </div>
+
+
+            <!-- Botones Filtrar / Limpiar, un poco más grandes -->
+            <div class="col-sm-6 col-lg-2 d-flex justify-content-end gap-2 mt-2 mt-lg-0">
+              <button id="btnLimpiar" class="btn btn-outline-secondary btn-filter">
+                Limpiar
+              </button>
+              <button id="btnFiltrar" class="btn btn-dark btn-filter">
+                Filtrar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla dentro de card sutil -->
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Código</th>
+                  <th>Serial</th>
+                  <th>Marca</th>
+                  <th>Modelo</th>
+                  <th>Tipo</th>
+                  <th>Estado</th>
+                  <th>Ubicación</th>
+                  <th>Responsable</th>
+                  <th>Creado</th>
+                  <th>Actualizado</th>
+                  <th class="col-acciones">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody">
+                <% if (equipos && equipos.length) { %>
+                  <% equipos.forEach(e=> { %>
+                    <tr>
+                      <td>
+                        <%= e.id %>
+                      </td>
+                      <td class="fw-semibold">
+                        <%= e.codigo_inventario %>
+                      </td>
+                      <td>
+                        <%= e.serial || '' %>
+                      </td>
+                      <td>
+                        <%= e.marca || '' %>
+                      </td>
+                      <td>
+                        <%= e.modelo || '' %>
+                      </td>
+
+                      <!-- TIPO SIN COLORES -->
+                      <td class="text-uppercase">
+                        <%= e.tipo_equipo %>
+                      </td>
+
+                      <!-- ESTADO SIN BADGE NI COLORES -->
+                      <td>
+                        <% const est=String(e.estado || '' ); %>
+                          <%= est.replaceAll('_',' ') %>
+                      </td>
+
+                      <td><%= e.Ubicacion ? e.Ubicacion.identificacion : '' %></td>
+                      <td>
+                        <%= e.ResponsableCustodio
+                              ? (e.ResponsableCustodio.id_area + ' — ' + e.ResponsableCustodio.nombre_area)
+                              : '' %>
+                      </td>
+                      <td>
+                        <%= e.createdAt
+                              ? new Date(e.createdAt)
+                                  .toLocaleString('es-CO',{timeZone:'America/Bogota'}) : '' %>
+                      </td>
+                      <td>
+                        <%= e.updatedAt ? new Date(e.updatedAt) .toLocaleString('es-CO',{timeZone:'America/Bogota'})
+                          : '' %>
+                      </td>
+                      <td class="col-acciones">
+                        <a class="btn btn-info btn-compact me-1" href="/mantenimientos?equipoId=<%= e.id %>">
+                          Ver Mtto
+                        </a>
+                        <button class="btn btn-warning btn-compact me-1" data-act="edit" data-id="<%= e.id %>">
+                          Editar
+                        </button>
+                        <button class="btn btn-danger btn-compact" data-act="del" data-id="<%= e.id %>">
+                          Eliminar
+                        </button>
+                      </td>
+                    </tr>
+                    <% }) %>
+                      <% } else { %>
+                        <tr>
+                          <td colspan="12" class="text-center text-muted py-4">
+                            Sin registros
+                          </td>
+                        </tr>
+                        <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-lg">
+            <form class="modal-content" id="form">
+              <div class="modal-header">
+                <h5 class="modal-title" id="title">Nuevo equipo</h5>
+                <button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="id">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Código inventario</label>
+                    <input id="codigo" class="form-control" required>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Serial</label>
+                    <input id="serial" class="form-control">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Marca</label>
+                    <input id="marca" class="form-control">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Modelo</label>
+                    <input id="modelo" class="form-control">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Tipo</label>
+                    <select id="tipo" class="form-select" required></select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Estado</label>
+                    <select id="estado" class="form-select" required></select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Ubicación</label>
+                    <select id="ubicacionId" class="form-select" required></select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Responsable</label>
+                    <select id="responsableId" class="form-select" required></select>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary btn-compact" data-bs-dismiss="modal" type="button">
+                  Cancelar
+                </button>
+                <button class="btn btn-primary btn-compact" type="submit">
+                  Guardar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+      </div><!-- /.page-wrapper -->
+    </div><!-- /.container-fluid -->
+  </main>
+
+  <!-- FOOTER "FIJO" ABAJO -->
+  <footer class="mt-auto py-2 border-top bg-light text-center text-body-secondary small">
+    © <%= new Date().getFullYear() %> USTA – Módulo de gestión de inventario y
+      registro de mantenimientos de equipos informáticos HSRT
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    window.CURRENT_USER_ROLE = "<%- currentUser ? currentUser.role : '' %>";
+  </script>
+  <script src="/equipos.js"></script>
+</body>
+
+</html>
